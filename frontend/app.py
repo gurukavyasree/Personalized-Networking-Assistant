@@ -361,3 +361,94 @@ if st.button("Analyze My Career", type="primary"):
                 "Excellent! You have all the listed skills "
                 "for this career profile."
             )
+            # ==========================================
+# CAREERCONNECT AI V2 - RESUME ANALYZER
+# ==========================================
+
+st.markdown("---")
+
+st.title("📄 AI Resume Analyzer")
+
+st.write(
+    "Analyze your resume, identify your skills "
+    "and discover opportunities to improve."
+)
+
+resume_text = st.text_area(
+    "Paste Your Resume Here",
+    height=250,
+    placeholder="Paste your complete resume text here..."
+)
+
+if st.button("🔍 Analyze My Resume", type="primary"):
+
+    if not resume_text.strip():
+
+        st.warning("Please paste your resume first.")
+
+    else:
+
+        skills_database = [
+            "Python", "Java", "C++", "HTML", "CSS",
+            "JavaScript", "React", "SQL", "MySQL",
+            "Machine Learning", "Deep Learning",
+            "Data Science", "FastAPI", "Flask",
+            "Streamlit", "Git", "GitHub",
+            "Communication", "Problem Solving",
+            "Leadership"
+        ]
+
+        detected_skills = [
+            skill for skill in skills_database
+            if skill.lower() in resume_text.lower()
+        ]
+
+        st.markdown("---")
+
+        st.subheader("📊 Resume Analysis Results")
+
+        col1, col2 = st.columns(2)
+
+        col1.metric("Skills Identified", len(detected_skills))
+
+        col2.metric(
+            "Resume Word Count",
+            len(resume_text.split())
+        )
+
+        st.subheader("✅ Detected Skills")
+
+        if detected_skills:
+
+            for skill in detected_skills:
+                st.write(f"✔️ {skill}")
+
+        else:
+
+            st.info("No matching skills detected.")
+
+        st.subheader("💡 Suggested Skills to Explore")
+
+        recommended_skills = [
+            skill for skill in skills_database
+            if skill not in detected_skills
+        ]
+
+        for skill in recommended_skills[:8]:
+            st.write(f"📌 {skill}")
+
+        st.subheader("📝 Resume Improvement Tips")
+
+        tips = [
+            "Include a clear professional summary.",
+            "Mention your technical skills clearly.",
+            "Add real projects with technologies used.",
+            "Include measurable project achievements.",
+            "Add internship and certification details.",
+            "Check grammar and spelling."
+        ]
+
+        for tip in tips:
+            st.write("👉 " + tip)
+
+        st.success("Resume analysis completed!")
