@@ -452,3 +452,137 @@ if st.button("🔍 Analyze My Resume", type="primary"):
             st.write("👉 " + tip)
 
         st.success("Resume analysis completed!")
+        # ==========================================
+# CAREERCONNECT AI V2 - SMART JOB FINDER
+# ==========================================
+
+st.markdown("---")
+
+st.title("💼 Smart Job Finder")
+
+st.write(
+    "Discover how well your skills match your dream job."
+)
+
+job_role = st.text_input(
+    "Enter Your Preferred Job Role",
+    placeholder="Example: Python Developer"
+)
+
+job_company = st.text_input(
+    "Company Name",
+    placeholder="Example: Google"
+)
+
+job_location = st.text_input(
+    "Job Location",
+    placeholder="Example: Hyderabad / Remote"
+)
+
+candidate_skills = st.text_area(
+    "Enter Your Skills",
+    placeholder="Python, HTML, CSS, JavaScript, SQL"
+)
+
+job_description = st.text_area(
+    "Paste Job Description",
+    height=180,
+    placeholder="Paste the job requirements here..."
+)
+
+job_link = st.text_input(
+    "Job Application Link (Optional)",
+    placeholder="https://company.com/careers"
+)
+
+if st.button("🎯 Check Job Match", type="primary"):
+
+    if not job_role.strip() or not candidate_skills.strip() or not job_description.strip():
+
+        st.warning("Please enter job role, skills and job description.")
+
+    else:
+
+        candidate_list = [
+            skill.strip()
+            for skill in candidate_skills.split(",")
+            if skill.strip()
+        ]
+
+        matched_skills = [
+            skill for skill in candidate_list
+            if skill.lower() in job_description.lower()
+        ]
+
+        missing_skills = [
+            skill for skill in candidate_list
+            if skill.lower() not in job_description.lower()
+        ]
+
+        required_keywords = [
+            word.strip(".,:;()[]")
+            for word in job_description.split()
+            if len(word) > 3
+        ]
+
+        unique_keywords = list(dict.fromkeys(
+            word.lower() for word in required_keywords
+        ))
+
+        matched_keywords = [
+            word for word in unique_keywords
+            if any(skill.lower() == word for skill in candidate_list)
+        ]
+
+        score = round(
+            len(matched_skills) / len(candidate_list) * 100
+        )
+
+        st.markdown("---")
+
+        st.subheader("📊 Job Match Results")
+
+        col1, col2 = st.columns(2)
+
+        col1.metric("Skill Match Score", f"{score}%")
+        col2.metric("Matching Skills", len(matched_skills))
+
+        st.progress(score / 100)
+
+        st.subheader("✅ Matching Skills")
+
+        if matched_skills:
+            for skill in matched_skills:
+                st.write(f"✔️ {skill}")
+        else:
+            st.info("No matching skills found.")
+
+        st.subheader("📚 Skills Not Found in Job Description")
+
+        if missing_skills:
+            for skill in missing_skills:
+                st.write(f"📌 {skill}")
+        else:
+            st.success("All your entered skills appear in the job description.")
+
+        st.subheader("💡 Recommendation")
+
+        if score >= 75:
+            st.success("Good skill match! Consider applying.")
+        elif score >= 40:
+            st.warning("Moderate match. Improve your relevant skills.")
+        else:
+            st.info("Work on developing more relevant skills.")
+
+        st.markdown("---")
+
+        st.subheader("🏢 Job Details")
+
+        st.write("**Role:**", job_role)
+        st.write("**Company:**", job_company or "Not provided")
+        st.write("**Location:**", job_location or "Not provided")
+
+        if job_link.strip().startswith(("https://", "http://")):
+            st.link_button("Apply for This Job", job_link)
+        elif job_link.strip():
+            st.warning("Please enter a valid HTTP or HTTPS application link.")
