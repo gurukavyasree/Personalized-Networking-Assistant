@@ -231,3 +231,133 @@ with tab2:
                 summary = cloud_fetch_wikipedia_summary(topic_query)
                 st.success("Verification Complete!")
                 st.markdown(f'<div class="wiki-box"><b>📚 Verified Concept Summary:</b><br><br>{summary}</div>', unsafe_allow_html=True)
+                # ==========================================
+# CAREERCONNECT AI V2 - CAREER ROADMAP
+# ==========================================
+
+st.markdown("---")
+
+st.title("🚀 CareerConnect AI")
+st.subheader("Your Personal Career Development Center")
+
+st.write(
+    "Discover your skill gaps and build a personalized career roadmap."
+)
+
+v2_role_skills = {
+    "Python Developer": [
+        "Python",
+        "SQL",
+        "OOP",
+        "Git",
+        "APIs",
+        "Problem Solving"
+    ],
+
+    "Web Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Git",
+        "APIs"
+    ],
+
+    "Data Scientist": [
+        "Python",
+        "SQL",
+        "Statistics",
+        "Pandas",
+        "Machine Learning",
+        "Data Visualization"
+    ],
+
+    "AI Engineer": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "APIs",
+        "Git"
+    ]
+}
+
+v2_role = st.selectbox(
+    "🎯 Select Your Dream Job",
+    list(v2_role_skills.keys())
+)
+
+v2_skills = st.text_area(
+    "💡 Enter Your Current Skills",
+    placeholder="Example: Python, HTML, CSS, JavaScript, SQL"
+)
+
+if st.button("Analyze My Career", type="primary"):
+
+    if not v2_skills.strip():
+
+        st.warning("Please enter your skills first.")
+
+    else:
+
+        user_skills = [
+            skill.strip().lower()
+            for skill in v2_skills.split(",")
+        ]
+
+        required_skills = v2_role_skills[v2_role]
+
+        matched = [
+            skill for skill in required_skills
+            if skill.lower() in user_skills
+        ]
+
+        missing = [
+            skill for skill in required_skills
+            if skill.lower() not in user_skills
+        ]
+
+        score = int(
+            len(matched) / len(required_skills) * 100
+        )
+
+        st.markdown("---")
+
+        st.subheader("📊 Your Career Analysis")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Career Match", f"{score}%")
+        col2.metric("Skills Matched", len(matched))
+        col3.metric("Skills Missing", len(missing))
+
+        st.progress(score / 100)
+
+        st.success("Your Existing Skills")
+
+        for skill in matched:
+            st.write("✅ " + skill)
+
+        st.warning("Skills You Need to Learn")
+
+        for skill in missing:
+            st.write("📌 " + skill)
+
+        st.subheader("📚 Your Learning Roadmap")
+
+        if missing:
+
+            for index, skill in enumerate(missing, 1):
+
+                st.write(
+                    f"**Step {index}:** Learn {skill}"
+                )
+
+        else:
+
+            st.balloons()
+
+            st.success(
+                "Excellent! You have all the listed skills "
+                "for this career profile."
+            )
