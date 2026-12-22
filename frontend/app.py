@@ -586,3 +586,172 @@ if st.button("🎯 Check Job Match", type="primary"):
             st.link_button("Apply for This Job", job_link)
         elif job_link.strip():
             st.warning("Please enter a valid HTTP or HTTPS application link.")
+            # ==========================================
+# CAREERCONNECT AI V2 - LINKEDIN NETWORKING HUB
+# ==========================================
+
+st.markdown("---")
+
+st.title("🤝 AI LinkedIn Networking Hub")
+
+st.write(
+    "Create personalized professional messages "
+    "for your networking journey."
+)
+
+message_type = st.selectbox(
+    "Select Message Type",
+    [
+        "LinkedIn Connection Request",
+        "Recruiter Message",
+        "HR Introduction",
+        "Hiring Manager Message",
+        "Follow-up Message",
+        "Thank You Message"
+    ]
+)
+
+your_name = st.text_input(
+    "Your Name",
+    placeholder="Enter your name"
+)
+
+recipient_name = st.text_input(
+    "Recipient Name",
+    placeholder="Example: Rahul"
+)
+
+recipient_role = st.text_input(
+    "Recipient's Job Role",
+    placeholder="Example: Technical Recruiter"
+)
+
+company_name = st.text_input(
+    "Company Name",
+    placeholder="Example: Microsoft"
+)
+
+your_background = st.text_area(
+    "Your Background and Skills",
+    placeholder="Example: CSE student, Python, Web Development, AI..."
+)
+
+message_purpose = st.text_area(
+    "Why do you want to connect?",
+    placeholder="Example: I want to learn about internship opportunities."
+)
+
+tone = st.selectbox(
+    "Choose Message Tone",
+    ["Professional", "Friendly", "Confident", "Formal"]
+)
+
+if st.button("✨ Generate Networking Message", type="primary"):
+
+    if not your_name.strip() or not message_purpose.strip():
+
+        st.warning("Please enter your name and message purpose.")
+
+    else:
+
+        greeting = (
+            f"Hi {recipient_name.strip()},"
+            if recipient_name.strip()
+            else "Hello,"
+        )
+
+        background = (
+            f"My background: {your_background.strip()}."
+            if your_background.strip()
+            else ""
+        )
+
+        company = (
+            f"I am particularly interested in connecting "
+            f"with professionals at {company_name.strip()}."
+            if company_name.strip()
+            else ""
+        )
+
+        if message_type == "LinkedIn Connection Request":
+
+            message = (
+                f"{greeting}\n\n"
+                f"I'm {your_name.strip()}, and I'm interested "
+                f"in connecting with professionals in the industry. "
+                f"{background} "
+                f"{message_purpose.strip()} "
+                f"I would be happy to connect and learn from your experience."
+            )
+
+        elif message_type == "Recruiter Message":
+
+            message = (
+                f"{greeting}\n\n"
+                f"My name is {your_name.strip()}. "
+                f"I'm exploring career opportunities and would "
+                f"love to learn about relevant openings. "
+                f"{background} "
+                f"{company} "
+                f"{message_purpose.strip()}\n\n"
+                f"Thank you for your time."
+            )
+
+        elif message_type == "HR Introduction":
+
+            message = (
+                f"{greeting}\n\n"
+                f"I'm {your_name.strip()}, and I would like "
+                f"to introduce myself. {background} "
+                f"{message_purpose.strip()}\n\n"
+                f"I appreciate your time and consideration."
+            )
+
+        elif message_type == "Hiring Manager Message":
+
+            message = (
+                f"{greeting}\n\n"
+                f"I'm {your_name.strip()}, and I'm interested "
+                f"in learning more about opportunities within "
+                f"your team. {background} "
+                f"{company} "
+                f"{message_purpose.strip()}\n\n"
+                f"I would appreciate the opportunity to connect."
+            )
+
+        elif message_type == "Follow-up Message":
+
+            message = (
+                f"{greeting}\n\n"
+                f"I hope you're doing well. I'm following up "
+                f"regarding our previous conversation. "
+                f"{message_purpose.strip()}\n\n"
+                f"Thank you for your time. I look forward to hearing from you."
+            )
+
+        else:
+
+            message = (
+                f"{greeting}\n\n"
+                f"Thank you for taking the time to connect "
+                f"with me. I truly appreciate your insights "
+                f"and guidance. {message_purpose.strip()}\n\n"
+                f"Best regards,\n{your_name.strip()}"
+            )
+
+        st.markdown("---")
+
+        st.subheader("📩 Your Generated Message")
+
+        st.text_area(
+            "Copy your message",
+            value=message,
+            height=220
+        )
+
+        st.success("Your networking message is ready!")
+
+        st.caption(
+            f"Selected tone: {tone}. "
+            "Review and personalize the message before sending."
+        )
