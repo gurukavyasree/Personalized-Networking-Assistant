@@ -882,3 +882,106 @@ if st.session_state.job_applications:
 
 else:
     st.info("No applications added yet.")
+    # ==============================
+# FEATURE 7: CAREER CHATBOT
+# ==============================
+
+st.markdown("---")
+st.header("🤖 AI Career Assistant")
+
+st.write("Ask questions about jobs, skills, interviews and career growth.")
+
+if "career_chat" not in st.session_state:
+    st.session_state.career_chat = []
+
+user_question = st.text_input(
+    "Ask your career question",
+    placeholder="Example: How can I prepare for a Python developer interview?"
+)
+
+if st.button("Get Career Advice"):
+    if user_question.strip():
+
+        question = user_question.lower()
+
+        if "resume" in question or "cv" in question:
+            response = """
+            Resume Tips:
+            1. Keep your resume simple and professional.
+            2. Mention your technical skills.
+            3. Add your real projects.
+            4. Include certifications.
+            5. Avoid spelling mistakes.
+            """
+
+        elif "interview" in question:
+            response = """
+            Interview Preparation:
+            1. Practise your self-introduction.
+            2. Revise Python and basic programming.
+            3. Prepare project explanations.
+            4. Practise HR questions.
+            5. Improve communication skills.
+            """
+
+        elif "python" in question:
+            response = """
+            Python Learning Roadmap:
+            1. Variables and data types.
+            2. Conditions and loops.
+            3. Functions.
+            4. Lists, tuples and dictionaries.
+            5. OOP concepts.
+            6. Projects and problem solving.
+            """
+
+        elif "job" in question or "internship" in question:
+            response = """
+            Job Search Tips:
+            1. Prepare an updated resume.
+            2. Build a strong LinkedIn profile.
+            3. Apply for relevant fresher jobs.
+            4. Practise coding questions.
+            5. Track your applications.
+            """
+
+        elif "skill" in question or "learn" in question:
+            response = """
+            Important Skills:
+            1. Python programming.
+            2. SQL and databases.
+            3. Git and GitHub.
+            4. Communication.
+            5. Problem solving.
+            """
+
+        else:
+            response = """
+            I can help you with:
+            - Resume preparation
+            - Interview preparation
+            - Python learning
+            - Job and internship guidance
+            - Technical skills
+            - Career planning
+
+            Please ask a more specific career question.
+            """
+
+        st.session_state.career_chat.append({
+            "Question": user_question,
+            "Answer": response
+        })
+
+        st.success("Career advice generated!")
+
+    else:
+        st.warning("Please enter a question.")
+
+if st.session_state.career_chat:
+    st.subheader("Career Advice History")
+
+    for chat in reversed(st.session_state.career_chat):
+        st.markdown("**You:** " + chat["Question"])
+        st.write(chat["Answer"])
+        st.markdown("---")
