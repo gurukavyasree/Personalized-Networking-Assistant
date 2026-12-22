@@ -830,3 +830,55 @@ if st.button("Submit Practice Answer"):
         st.info("Tip: Keep your answer clear, relevant and supported by examples.")
     else:
         st.warning("Please enter your answer first.")
+        # ==============================
+# FEATURE 6: APPLICATION TRACKER
+# ==============================
+
+st.markdown("---")
+st.header("📋 Job Application Tracker")
+
+st.write("Track your job applications in one place.")
+
+if "job_applications" not in st.session_state:
+    st.session_state.job_applications = []
+
+with st.form("application_form"):
+    company = st.text_input("Company Name")
+    role = st.text_input("Job Role")
+    application_date = st.date_input("Application Date")
+
+    status = st.selectbox(
+        "Application Status",
+        ["Applied", "Assessment", "Interview", "Selected", "Rejected"]
+    )
+
+    notes = st.text_area("Notes")
+
+    submitted = st.form_submit_button("Add Application")
+
+    if submitted:
+        if company.strip() and role.strip():
+            st.session_state.job_applications.append({
+                "Company": company,
+                "Role": role,
+                "Date": str(application_date),
+                "Status": status,
+                "Notes": notes
+            })
+            st.success("Application added successfully!")
+        else:
+            st.warning("Please enter company name and job role.")
+
+if st.session_state.job_applications:
+    st.subheader("Your Applications")
+
+    st.dataframe(
+        st.session_state.job_applications,
+        use_container_width=True
+    )
+
+    total = len(st.session_state.job_applications)
+    st.metric("Total Applications", total)
+
+else:
+    st.info("No applications added yet.")
