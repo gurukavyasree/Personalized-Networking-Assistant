@@ -2,8 +2,10 @@ import sys
 from pathlib import Path
 import streamlit as st
 import uuid
+import sqlite3
 import requests
 from datetime import datetime
+
 
 # --- CONFIGURATION INTERFACE ENGINE ---
 st.set_page_config(
