@@ -985,3 +985,150 @@ if st.session_state.career_chat:
         st.markdown("**You:** " + chat["Question"])
         st.write(chat["Answer"])
         st.markdown("---")
+
+```python
+# ==========================================
+# FEATURE 8: CAREER ANALYTICS DASHBOARD
+# ==========================================
+
+st.markdown("---")
+st.title("📊 Career Analytics Dashboard")
+
+st.write(
+    "Track your job applications and networking activity "
+    "through your personal analytics dashboard."
+)
+
+# Initialize application records
+if "job_applications" not in st.session_state:
+    st.session_state.job_applications = []
+
+if "cloud_history" not in st.session_state:
+    st.session_state.cloud_history = []
+
+applications = st.session_state.job_applications
+
+# Calculate application statistics
+total_applications = len(applications)
+
+status_types = [
+    "Applied",
+    "Assessment",
+    "Interview",
+    "Selected",
+    "Rejected"
+]
+
+status_counts = {
+    status: sum(
+        1 for app in applications
+        if app.get("Status") == status
+    )
+    for status in status_types
+}
+
+interview_count = status_counts["Interview"]
+selected_count = status_counts["Selected"]
+rejected_count = status_counts["Rejected"]
+
+total_networking_sessions = len(
+    st.session_state.cloud_history
+)
+
+# Dashboard metrics
+st.subheader("📈 Your Career Overview")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Total Applications",
+    total_applications
+)
+
+col2.metric(
+    "Interview Opportunities",
+    interview_count
+)
+
+col3.metric(
+    "Selected Applications",
+    selected_count
+)
+
+col4, col5, col6 = st.columns(3)
+
+col4.metric(
+    "Rejected Applications",
+    rejected_count
+)
+
+col5.metric(
+    "Networking Sessions",
+    total_networking_sessions
+)
+
+selection_rate = (
+    selected_count / total_applications * 100
+    if total_applications > 0 else 0
+)
+
+col6.metric(
+    "Selection Rate",
+    f"{selection_rate:.1f}%"
+)
+
+# Application progress chart
+st.markdown("---")
+st.subheader("📊 Application Status Analysis")
+
+if total_applications > 0:
+
+    st.bar_chart(status_counts)
+
+    st.subheader("📋 Application Summary")
+
+    st.dataframe(
+        applications,
+        use_container_width=True
+    )
+
+    st.progress(
+        selected_count / total_applications
+    )
+
+    st.caption(
+        "Progress represents the percentage of applications "
+        "marked as Selected."
+    )
+
+else:
+    st.info(
+        "No job applications available yet. "
+        "Add applications in the Job Application Tracker "
+        "to see your analytics."
+    )
+
+# Networking activity
+st.markdown("---")
+st.subheader("🤝 Networking Activity")
+
+st.metric(
+    "Total Networking Sessions",
+    total_networking_sessions
+)
+
+if total_networking_sessions > 0:
+    st.success(
+        "Great! You are actively building your professional network."
+    )
+else:
+    st.info(
+        "Generate conversation starters to begin tracking "
+        "your networking activity."
+    )
+
+st.markdown("---")
+st.caption(
+    "CareerConnect AI | Personal Career Analytics"
+)
+```
