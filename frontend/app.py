@@ -1133,4 +1133,3 @@ st.markdown("---")
 st.caption(
     "CareerConnect AI | Personal Career Analytics"
 )
-```
