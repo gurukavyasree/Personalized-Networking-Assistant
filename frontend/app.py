@@ -755,3 +755,78 @@ if st.button("✨ Generate Networking Message", type="primary"):
             f"Selected tone: {tone}. "
             "Review and personalize the message before sending."
         )
+        # ==============================
+# FEATURE 5: AI INTERVIEW STUDIO
+# ==============================
+
+st.markdown("---")
+st.header("🎤 AI Interview Studio")
+
+st.write("Practise technical and HR interview questions.")
+
+interview_type = st.selectbox(
+    "Select Interview Type",
+    ["HR Interview", "Python Interview", "Web Development Interview",
+     "Data Science Interview"]
+)
+
+experience = st.selectbox(
+    "Your Experience Level",
+    ["Fresher", "Beginner", "Intermediate"]
+)
+
+questions = {
+    "HR Interview": [
+        "Tell me about yourself.",
+        "Why should we hire you?",
+        "What are your strengths and weaknesses?",
+        "Where do you see yourself in five years?"
+    ],
+    "Python Interview": [
+        "What is Python?",
+        "What is the difference between a list and a tuple?",
+        "Explain OOP concepts in Python.",
+        "What is the difference between == and is?"
+    ],
+    "Web Development Interview": [
+        "What is HTML?",
+        "What is the difference between HTML and CSS?",
+        "What is JavaScript?",
+        "What is React?"
+    ],
+    "Data Science Interview": [
+        "What is Data Science?",
+        "What is Machine Learning?",
+        "What is the difference between supervised and unsupervised learning?",
+        "What is Pandas in Python?"
+    ]
+}
+
+st.subheader("📝 Interview Questions")
+
+for i, question in enumerate(questions[interview_type], 1):
+    st.write(f"**Question {i}:** {question}")
+
+st.markdown("---")
+st.subheader("✍️ Practise Your Answer")
+
+selected_question = st.selectbox(
+    "Choose a question",
+    questions[interview_type]
+)
+
+answer = st.text_area(
+    "Type your answer here",
+    height=150,
+    placeholder="Write your interview answer..."
+)
+
+if st.button("Submit Practice Answer"):
+    if answer.strip():
+        st.success("Your answer has been submitted for practice!")
+        st.write("**Your Question:**", selected_question)
+        st.write("**Your Answer:**")
+        st.write(answer)
+        st.info("Tip: Keep your answer clear, relevant and supported by examples.")
+    else:
+        st.warning("Please enter your answer first.")
