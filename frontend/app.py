@@ -988,7 +988,7 @@ if st.session_state.career_chat:
         st.write(chat["Answer"])
         st.markdown("---")
 
-```python
+
 # ==========================================
 # FEATURE 8: CAREER ANALYTICS DASHBOARD
 # ==========================================
